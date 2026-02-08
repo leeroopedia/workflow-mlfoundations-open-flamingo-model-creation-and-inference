@@ -1,0 +1,24 @@
+# OpenFlamingo 3B Configuration
+# ViT-L-14 (CLIP) + MPT-1B (RedPajama)
+
+model:
+  clip_vision_encoder_path: "ViT-L-14"
+  clip_vision_encoder_pretrained: "openai"
+  lang_encoder_path: "anas-awadalla/mpt-1b-redpajama-200b"
+  tokenizer_path: "anas-awadalla/mpt-1b-redpajama-200b"
+  cross_attn_every_n_layers: 1
+  decoder_layers_attr_name: null
+
+checkpoint:
+  repo_id: "openflamingo/OpenFlamingo-3B-vitl-mpt1b"
+  filename: "checkpoint.pt"
+  device: "cpu"
+
+generation:
+  max_new_tokens: 20
+  num_beams: 3
+  temperature: 1.0
+  length_penalty: 0.0
+
+device: "cuda"
+precision: "fp32"

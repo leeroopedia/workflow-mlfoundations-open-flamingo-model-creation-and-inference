@@ -1,0 +1,24 @@
+# OpenFlamingo 9B Configuration
+# ViT-L-14 (CLIP) + MPT-7B (Instruct)
+
+model:
+  clip_vision_encoder_path: "ViT-L-14"
+  clip_vision_encoder_pretrained: "openai"
+  lang_encoder_path: "anas-awadalla/mpt-7b"
+  tokenizer_path: "anas-awadalla/mpt-7b"
+  cross_attn_every_n_layers: 4
+  decoder_layers_attr_name: null
+
+checkpoint:
+  repo_id: "openflamingo/OpenFlamingo-9B-vitl-mpt7b"
+  filename: "checkpoint.pt"
+  device: "cpu"
+
+generation:
+  max_new_tokens: 20
+  num_beams: 3
+  temperature: 1.0
+  length_penalty: 0.0
+
+device: "cuda"
+precision: "fp32"

@@ -1,0 +1,44 @@
+# OpenFlamingo Model Creation and Inference Configuration
+# =====================================================
+# Default configuration for the OpenFlamingo 3B model (ViT-L-14 + MPT-1B)
+# See README for available model variants.
+
+# --- Model Architecture ---
+model:
+  # CLIP vision encoder from OpenCLIP
+  clip_vision_encoder_path: "ViT-L-14"
+  clip_vision_encoder_pretrained: "openai"
+
+  # HuggingFace causal language model
+  lang_encoder_path: "anas-awadalla/mpt-1b-redpajama-200b"
+  tokenizer_path: "anas-awadalla/mpt-1b-redpajama-200b"
+
+  # Cross-attention layer frequency (must match the checkpoint)
+  cross_attn_every_n_layers: 1
+
+  # Optional: override the decoder layers attribute name
+  # Set to null for auto-detection
+  decoder_layers_attr_name: null
+
+# --- Pretrained Checkpoint ---
+checkpoint:
+  # HuggingFace Hub repo containing the pretrained weights
+  repo_id: "openflamingo/OpenFlamingo-3B-vitl-mpt1b"
+  filename: "checkpoint.pt"
+
+  # Device for loading weights ("cpu", "cuda", "cuda:0", etc.)
+  device: "cpu"
+
+# --- Generation Parameters ---
+generation:
+  max_new_tokens: 20
+  num_beams: 3
+  temperature: 1.0
+  top_k: 0
+  top_p: 1.0
+  length_penalty: 0.0
+  no_repeat_ngram_size: 0
+
+# --- Device Settings ---
+device: "cuda"  # "cpu", "cuda", "cuda:0", etc.
+precision: "fp32"  # "fp32", "fp16", "bf16"
